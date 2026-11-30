@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือถ่ายภาพบริษัท · Non-B</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--line:#cbd5e1}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.45}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;color:#7c3aed;margin:6px 2px 10px}
+.top a{color:#7c3aed;text-decoration:none;letter-spacing:0;font-size:13px}
+.hero{border-radius:20px;padding:18px 20px;background:linear-gradient(100deg,#ede9fe,#fce7f3 55%,#ffedd5)}
+.tag{display:inline-block;background:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;letter-spacing:1px;color:#7c3aed}
+.hero h1{margin:8px 0 2px;font-size:25px;line-height:1.25;color:#6d28d9}
+.hero .sub{color:#5b21b6;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#fff;border-radius:14px;padding:3px 12px;font-size:12.5px;font-weight:700;color:#9d174d}
+.chip .l2::before{content:" · "}
+.cards .m .l2::before{content:" · "}
+.cards .m .th{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.bar button,.bar a{font:inherit;font-size:13.5px;font-weight:700;border:2px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.bar button.on{background:#8b5cf6;border-color:#8b5cf6;color:#fff}
+.bar .sp{flex:1}
+.prog{font-size:13.5px;font-weight:700;color:#047857;background:#d1fae5;border-radius:999px;padding:5px 14px}
+.sec{display:flex;align-items:center;gap:10px;border-radius:14px;padding:9px 14px;margin-top:16px;font-weight:700}
+.sec .let{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}
+.sec .rng{margin-left:auto;background:#fff;border-radius:999px;padding:2px 12px;font-size:11.5px;white-space:nowrap}
+.sec .th{font-size:17px}.sec .l2{font-weight:400;font-size:15px}
+.sec.a{background:#fce7f3;color:#be185d}.sec.b{background:#dbeafe;color:#1d4ed8}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.row .no{flex:none;width:26px;font-weight:700;font-size:15px;padding-top:1px}
+.a-row .no{color:#db2777}.b-row .no{color:#2563eb}
+.row input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#10b981}
+.row .txt{min-width:0;flex:1}
+.row .th{display:block;font-weight:700;font-size:16px}
+.row .l2{display:block;color:var(--mut);font-size:14px}
+.row.done .th{color:#94a3b8;text-decoration:line-through}
+.pill{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e}
+.pill.pk{background:#fce7f3;color:#be185d}
+.pill .th,.pill .l2{display:inline;font-size:12px;font-weight:700;color:inherit}
+.pill .l2::before{content:" · "}
+a.go{color:#6d28d9;font-weight:700}
+.box{border-radius:16px;padding:14px 16px;margin-top:16px;border:2px solid}
+.box h2{margin:0 0 8px;font-size:17px}
+.box.note{background:#fffbeb;border-color:#fde68a}.box.note h2{color:#92400e}
+.box.warn{background:#fff7ed;border-color:#fed7aa}.box.warn h2{color:#c2410c}
+.box.vio{background:#ede9fe;border-color:#ddd6fe}.box.vio h2{color:#5b21b6}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{position:relative;padding:5px 0 5px 20px}
+.box li::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:9px;border-radius:50%;background:#fb923c}
+.box.note li::before{background:#fbbf24}.box.vio li::before{background:#a78bfa}
+.box li .th{display:block;font-weight:700;font-size:15px}.box li .l2{display:block;color:var(--mut);font-size:13.5px}
+.box h2 .th,.box h2 .l2{display:inline}.box h2 .l2::before{content:" · "}
+.lead .th{display:block;font-weight:700;font-size:16px;margin-top:14px}.lead .l2{display:block;color:var(--mut);font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{display:flex;gap:10px;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:16px;padding:12px}
+.tile.wide{grid-column:1/-1}
+.tile .n{flex:none;width:32px;height:32px;border-radius:50%;background:#6ee7b7;color:#065f46;font-weight:700;font-size:13px;display:grid;place-items:center}
+.tile h3{margin:3px 0 2px;font-size:16.5px;color:#065f46}
+.tile h3 .th{display:block}.tile h3 .l2{display:block;font-size:13.5px;font-weight:600;color:#047857}
+.tile p{margin:4px 0 0}.tile p .th{display:block;font-size:14.5px}.tile p .l2{display:block;font-size:13.5px;color:var(--mut)}
+.tile .ex{margin-top:6px;font-size:12.5px;color:#9a3412;background:#ffedd5;border-radius:10px;padding:4px 9px}
+.tile .ex .th,.tile .ex .l2{display:block;font-size:12.5px}
+.cards a{display:block;background:#fff;border-radius:18px;padding:15px 18px;margin-top:12px;text-decoration:none;border:2px solid #e2e8f0;border-left-width:10px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.cards a:hover{box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.cards .t{font-size:17.5px;font-weight:700}.cards .s{font-size:14px;color:var(--mut)}
+.cards .m{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 11px;background:#f1f5f9;color:#475569}
+.grp{margin:22px 2px 0;font-size:13px;font-weight:700;letter-spacing:1px;color:#64748b}
+.foot{margin-top:22px;text-align:center;font-size:12.5px;color:#94a3b8}
+.foot a{color:#7c3aed;font-weight:700;text-decoration:none}
+body[data-l2="zh"] .en,body[data-l2="en"] .zh{display:none!important}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.hero h1{font-size:21px}.sec .l2{display:none}}
+@media print{body{background:#fff}.bar,.top a,.foot{display:none!important}.wrap{max-width:none;padding:0}.row{padding:6px 4px;break-inside:avoid}.tile,.box{break-inside:avoid}}
+</style>
+</head>
+<body data-l2="zh">
+<!-- abc-hub-link --><style>body{padding-top:60px !important}.abc-hub{position:fixed;top:0;left:0;right:0;z-index:9999;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:#0b6fd6;color:#fff !important;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;padding:0 12px;box-shadow:0 2px 8px rgba(20,49,92,.25)}.abc-hub b{background:#ffcf3f;color:#14315c;border-radius:999px;padding:3px 10px;font-weight:700}.abc-hub:hover{background:#0a5fb8}@media print{.abc-hub{display:none}body{padding-top:0 !important}}</style><a class="abc-hub" href="https://toey99.github.io/visarun/abc/"><b>ABC</b><span>← 全部服务 · All services · บริการทั้งหมด</span></a><!-- /abc-hub-link -->
+<div class="wrap">
+<div class="top"><span>NON-B VISA · PHOTO GUIDE</span><a data-keep="index.html" href="index.html">← Non-B</a></div>
+<div class="hero"><span class="tag">PHOTO GUIDE · 拍摄指南</span><h1>คู่มือถ่ายภาพบริษัท</h1><div class="sub"><span class="l2 zh">公司照片拍摄指南</span><span class="l2 en">Company photo guide</span></div><div class="chips"><span class="chip"><span class="th ">ใช้กับ: เปลี่ยนวีซ่า Non-B 90 วัน และต่อวีซ่า Non-B 1 ปี</span><span class="l2 zh">适用于：转签 Non-B 90天 及 Non-B 延期1年</span><span class="l2 en">For: Non-B 90-day change of visa and Non-B 1-year extension</span></span></div></div><div class="bar"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">English</button><span class="sp"></span><button type="button" onclick="window.print()">🖨</button></div><div class="lead"><span class="th ">ถ่ายตาม 7 หัวข้อด้านล่างให้ครบ รวมประมาณ 7–10 ภาพ</span><span class="l2 zh">按以下7项要求拍摄，共约7–10张照片</span><span class="l2 en">Take all 7 kinds of photo below, about 7–10 photos in total</span></div><div class="tiles"><div class="tile"><span class="n">01</span><div><h3><span class="th ">หน้าอาคารมุมกว้าง</span><span class="l2 zh">建筑外观全景</span><span class="l2 en">Building, wide shot</span></h3><p><span class="th ">เห็นอาคารหรือสถานประกอบการทั้งหลัง และบริเวณโดยรอบ</span><span class="l2 zh">拍摄整栋建筑及周边环境</span><span class="l2 en">Show the whole building and its surroundings</span></p></div></div><div class="tile"><span class="n">02</span><div><h3><span class="th ">ป้ายชื่อบริษัท</span><span class="l2 zh">公司招牌</span><span class="l2 en">Company sign</span></h3><p><span class="th ">ถ่ายใกล้ เห็นชื่อบริษัทชัดเจน อ่านได้ครบ</span><span class="l2 zh">近距离拍摄，确保公司名称清晰完整</span><span class="l2 en">Close-up; the full company name must be readable</span></p></div></div><div class="tile"><span class="n">03</span><div><h3><span class="th ">ป้ายเลขที่ตั้ง</span><span class="l2 zh">门牌号码</span><span class="l2 en">Address number</span></h3><p><span class="th ">เห็นเลขที่ชัดเจน อยู่ในภาพเดียวกับป้ายบริษัทได้ยิ่งดี</span><span class="l2 zh">清晰可见，最好与公司招牌同框</span><span class="l2 en">Clearly visible, ideally in the same frame as the company sign</span></p></div></div><div class="tile"><span class="n">04</span><div><h3><span class="th ">ภายในสำนักงาน</span><span class="l2 zh">办公室内部</span><span class="l2 en">Inside the office</span></h3><p><span class="th ">เห็นโต๊ะ คอมพิวเตอร์ เอกสาร และพนักงานไทยกำลังทำงานจริง</span><span class="l2 zh">显示办公桌、电脑、文件及正在工作的泰籍员工</span><span class="l2 en">Desks, computers, documents and Thai staff actually working</span></p></div></div><div class="tile"><span class="n">05</span><div><h3><span class="th ">พื้นที่ประกอบกิจการหรือโกดัง</span><span class="l2 zh">经营场所或仓库</span><span class="l2 en">Operating area or warehouse</span></h3><p><span class="th ">เห็นสินค้า อุปกรณ์ หรือพื้นที่ให้บริการจริง พร้อมพนักงาน</span><span class="l2 zh">展示实际商品、设备或服务区域及员工</span><span class="l2 en">Real goods, equipment or service area, with staff</span></p></div></div><div class="tile"><span class="n">06</span><div><h3><span class="th ">ผู้ยื่นในพื้นที่สำนักงาน</span><span class="l2 zh">申请人在办公区域</span><span class="l2 en">Applicant in the office</span></h3><p><span class="th ">ที่โต๊ะทำงาน หรือร่วมเฟรมกับพนักงานไทย</span><span class="l2 zh">在工位上，或与泰籍员工同框</span><span class="l2 en">At the desk, or in the same frame as Thai staff</span></p><div class="ex"><span class="th ">เปลี่ยนวีซ่า 90 วัน (ยังไม่มีใบอนุญาตทำงาน): ถ่ายที่จุดทำงานที่บริษัทจัดไว้ ไม่ทำงานจริง</span><span class="l2 zh">转签90天（尚无工作许可）：在拟安排的工位拍摄，不得实际工作</span><span class="l2 en">90-day change of visa (no work permit yet): photo at the assigned desk only, not actually working</span></div></div></div><div class="tile wide"><span class="n">07</span><div><h3><span class="th ">ผู้ยื่นคู่กับกรรมการ</span><span class="l2 zh">申请人与董事合影</span><span class="l2 en">Applicant with the director</span></h3><p><span class="th ">ยืนคู่กันภายในบริษัทหรือหน้าป้ายบริษัท เห็นหน้าชัดทั้งสองคน</span><span class="l2 zh">在公司内部或招牌前拍摄，两人面部清晰</span><span class="l2 en">Together inside the company or in front of the sign; both faces clear</span></p></div></div></div><div class="box warn"><h2><span class="th ">ข้อควรระวัง</span><span class="l2 zh">拍摄注意事项</span><span class="l2 en">Please note</span></h2><ul><li><span class="th ">ถ่ายแนวนอน รูปสี สว่าง คมชัด ไม่เอียง ไม่ใช้ฟิลเตอร์หรือแต่งภาพ</span><span class="l2 zh">横向彩色照片，光线充足、清晰，不倾斜、不加滤镜、不修图</span><span class="l2 en">Landscape, colour, bright and sharp, level; no filters or retouching</span></li><li><span class="th ">ถ่าย ณ สถานที่จริงตามที่อยู่จดทะเบียน มีพนักงานจริงในภาพตามหัวข้อที่เกี่ยวข้อง</span><span class="l2 zh">在公司实际注册地址拍摄，相关照片须有真实员工出镜</span><span class="l2 en">Taken at the real registered address, with real staff in the relevant photos</span></li><li><span class="th ">เห็นใบหน้าชัด ไม่สวมหน้ากาก หมวก หรือแว่นกันแดด แต่งกายสุภาพ</span><span class="l2 zh">面部清晰，不戴口罩、帽子或墨镜，着装得体</span><span class="l2 en">Faces clear: no masks, hats or sunglasses; dress neatly</span></li><li><span class="th ">ส่งไฟล์ต้นฉบับ ไม่ย่อ ไม่แคปหน้าจอ</span><span class="l2 zh">发送原始照片文件，不压缩、不截图</span><span class="l2 en">Send the original files: not compressed, no screenshots</span></li></ul></div><div class="box vio"><h2><span class="th ">ต่อวีซ่า Non-B 1 ปี</span><span class="l2 zh">Non-B 延期1年</span><span class="l2 en">Non-B 1-year extension</span></h2><ul><li><span class="th ">ภาพภายในต้องเห็น ผู้ยื่น + กรรมการ + พนักงานไทย ขณะปฏิบัติงาน</span><span class="l2 zh">室内照片须有申请人、董事及泰籍员工正在工作的画面</span><span class="l2 en">The inside photos must show the applicant, the director and Thai staff at work</span></li></ul></div>
+</div>
+<script>
+(function(){
+  var b=document.body,key="nonb-l2",q=new URLSearchParams(location.search).get("lang"),l="zh";
+  try{l=localStorage.getItem(key)||l}catch(e){}
+  if(q==="en"||q==="zh"||q==="cn")l=q==="en"?"en":"zh";
+  function set(v){b.setAttribute("data-l2",v);document.querySelectorAll("[data-set]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-set")===v)});try{localStorage.setItem(key,v)}catch(e){}
+    document.querySelectorAll("a[data-keep]").forEach(function(a){a.href=a.getAttribute("data-keep")+(v==="en"?"?lang=en":"")})}
+  document.querySelectorAll("[data-set]").forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-set"))})});
+  set(l);
+  var boxes=[].slice.call(document.querySelectorAll(".row input")),pk="nonb-tick:"+location.pathname.split("/").pop(),saved={};
+  if(!boxes.length)return;
+  try{saved=JSON.parse(localStorage.getItem(pk)||"{}")}catch(e){}
+  var prog=document.getElementById("prog");
+  function paint(){var n=0;boxes.forEach(function(c){c.closest(".row").classList.toggle("done",c.checked);if(c.checked)n++});if(prog)prog.textContent="✓ "+n+" / "+boxes.length}
+  boxes.forEach(function(c){c.checked=!!saved[c.id];c.addEventListener("change",function(){saved[c.id]=c.checked;try{localStorage.setItem(pk,JSON.stringify(saved))}catch(e){}paint()})});
+  var r=document.getElementById("reset");if(r)r.addEventListener("click",function(){boxes.forEach(function(c){c.checked=false});saved={};try{localStorage.removeItem(pk)}catch(e){}paint()});
+  paint();
+})();
+</script>
+</body>
+</html>

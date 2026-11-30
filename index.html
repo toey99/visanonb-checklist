@@ -1,36 +1,106 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>รายการเอกสารวีซ่า Non-B</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Sarabun', sans-serif; background-color: #f3f4f6; } </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>รายการเอกสารวีซ่า Non-B</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e293b;--mut:#64748b;--line:#cbd5e1}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun','Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;background:#f8fafc;color:var(--ink);line-height:1.45}
+.wrap{max-width:780px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:2px;color:#7c3aed;margin:6px 2px 10px}
+.top a{color:#7c3aed;text-decoration:none;letter-spacing:0;font-size:13px}
+.hero{border-radius:20px;padding:18px 20px;background:linear-gradient(100deg,#ede9fe,#fce7f3 55%,#ffedd5)}
+.tag{display:inline-block;background:#fff;border-radius:999px;padding:3px 12px;font-size:11px;font-weight:700;letter-spacing:1px;color:#7c3aed}
+.hero h1{margin:8px 0 2px;font-size:25px;line-height:1.25;color:#6d28d9}
+.hero .sub{color:#5b21b6;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#fff;border-radius:14px;padding:3px 12px;font-size:12.5px;font-weight:700;color:#9d174d}
+.chip .l2::before{content:" · "}
+.cards .m .l2::before{content:" · "}
+.cards .m .th{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.bar button,.bar a{font:inherit;font-size:13.5px;font-weight:700;border:2px solid #ddd6fe;background:#fff;color:#5b21b6;border-radius:999px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.bar button.on{background:#8b5cf6;border-color:#8b5cf6;color:#fff}
+.bar .sp{flex:1}
+.prog{font-size:13.5px;font-weight:700;color:#047857;background:#d1fae5;border-radius:999px;padding:5px 14px}
+.sec{display:flex;align-items:center;gap:10px;border-radius:14px;padding:9px 14px;margin-top:16px;font-weight:700}
+.sec .let{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}
+.sec .rng{margin-left:auto;background:#fff;border-radius:999px;padding:2px 12px;font-size:11.5px;white-space:nowrap}
+.sec .th{font-size:17px}.sec .l2{font-weight:400;font-size:15px}
+.sec.a{background:#fce7f3;color:#be185d}.sec.b{background:#dbeafe;color:#1d4ed8}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+.row .no{flex:none;width:26px;font-weight:700;font-size:15px;padding-top:1px}
+.a-row .no{color:#db2777}.b-row .no{color:#2563eb}
+.row input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:#10b981}
+.row .txt{min-width:0;flex:1}
+.row .th{display:block;font-weight:700;font-size:16px}
+.row .l2{display:block;color:var(--mut);font-size:14px}
+.row.done .th{color:#94a3b8;text-decoration:line-through}
+.pill{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:700;background:#fef3c7;color:#92400e}
+.pill.pk{background:#fce7f3;color:#be185d}
+.pill .th,.pill .l2{display:inline;font-size:12px;font-weight:700;color:inherit}
+.pill .l2::before{content:" · "}
+a.go{color:#6d28d9;font-weight:700}
+.box{border-radius:16px;padding:14px 16px;margin-top:16px;border:2px solid}
+.box h2{margin:0 0 8px;font-size:17px}
+.box.note{background:#fffbeb;border-color:#fde68a}.box.note h2{color:#92400e}
+.box.warn{background:#fff7ed;border-color:#fed7aa}.box.warn h2{color:#c2410c}
+.box.vio{background:#ede9fe;border-color:#ddd6fe}.box.vio h2{color:#5b21b6}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{position:relative;padding:5px 0 5px 20px}
+.box li::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:9px;border-radius:50%;background:#fb923c}
+.box.note li::before{background:#fbbf24}.box.vio li::before{background:#a78bfa}
+.box li .th{display:block;font-weight:700;font-size:15px}.box li .l2{display:block;color:var(--mut);font-size:13.5px}
+.box h2 .th,.box h2 .l2{display:inline}.box h2 .l2::before{content:" · "}
+.lead .th{display:block;font-weight:700;font-size:16px;margin-top:14px}.lead .l2{display:block;color:var(--mut);font-size:14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tile{display:flex;gap:10px;background:#ecfdf5;border:2px solid #a7f3d0;border-radius:16px;padding:12px}
+.tile.wide{grid-column:1/-1}
+.tile .n{flex:none;width:32px;height:32px;border-radius:50%;background:#6ee7b7;color:#065f46;font-weight:700;font-size:13px;display:grid;place-items:center}
+.tile h3{margin:3px 0 2px;font-size:16.5px;color:#065f46}
+.tile h3 .th{display:block}.tile h3 .l2{display:block;font-size:13.5px;font-weight:600;color:#047857}
+.tile p{margin:4px 0 0}.tile p .th{display:block;font-size:14.5px}.tile p .l2{display:block;font-size:13.5px;color:var(--mut)}
+.tile .ex{margin-top:6px;font-size:12.5px;color:#9a3412;background:#ffedd5;border-radius:10px;padding:4px 9px}
+.tile .ex .th,.tile .ex .l2{display:block;font-size:12.5px}
+.cards a{display:block;background:#fff;border-radius:18px;padding:15px 18px;margin-top:12px;text-decoration:none;border:2px solid #e2e8f0;border-left-width:10px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+.cards a:hover{box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.cards .t{font-size:17.5px;font-weight:700}.cards .s{font-size:14px;color:var(--mut)}
+.cards .m{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 11px;background:#f1f5f9;color:#475569}
+.grp{margin:22px 2px 0;font-size:13px;font-weight:700;letter-spacing:1px;color:#64748b}
+.foot{margin-top:22px;text-align:center;font-size:12.5px;color:#94a3b8}
+.foot a{color:#7c3aed;font-weight:700;text-decoration:none}
+body[data-l2="zh"] .en,body[data-l2="en"] .zh{display:none!important}
+@media(max-width:560px){.tiles{grid-template-columns:1fr}.hero h1{font-size:21px}.sec .l2{display:none}}
+@media print{body{background:#fff}.bar,.top a,.foot{display:none!important}.wrap{max-width:none;padding:0}.row{padding:6px 4px;break-inside:avoid}.tile,.box{break-inside:avoid}}
+</style>
 </head>
-<body class="p-4 md:p-8">
+<body data-l2="zh">
 <!-- abc-hub-link --><style>body{padding-top:60px !important}.abc-hub{position:fixed;top:0;left:0;right:0;z-index:9999;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:#0b6fd6;color:#fff !important;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;padding:0 12px;box-shadow:0 2px 8px rgba(20,49,92,.25)}.abc-hub b{background:#ffcf3f;color:#14315c;border-radius:999px;padding:3px 10px;font-weight:700}.abc-hub:hover{background:#0a5fb8}@media print{.abc-hub{display:none}body{padding-top:0 !important}}</style><a class="abc-hub" href="https://toey99.github.io/visarun/abc/"><b>ABC</b><span>← 全部服务 · All services · บริการทั้งหมด</span></a><!-- /abc-hub-link -->
-    <div class="max-w-2xl mx-auto">
-        <h1 class="text-2xl font-bold text-gray-800 text-center mb-1">รายการเอกสารวีซ่า Non-B</h1>
-        <p class="text-center text-gray-500 text-sm mb-6">Non-B Visa Document Checklists / Non-B 签证材料清单</p>
-
-        <a href="nonb-doclist.html" class="block bg-white rounded-xl shadow p-5 mb-4 border-l-8 border-blue-700 hover:shadow-lg transition">
-            <div class="text-lg font-bold text-blue-800">1. ขอเปลี่ยนประเภทวีซ่าในประเทศ (ตม.86 / ตม.87)</div>
-            <div class="text-sm text-blue-600">Change of visa type in Thailand (at Immigration)</div>
-            <div class="text-sm text-gray-500">在泰国境内变更签证类型（移民局）</div>
-        </a>
-
-        <a href="nonb-embassy.html" class="block bg-white rounded-xl shadow p-5 mb-4 border-l-8 border-indigo-700 hover:shadow-lg transition">
-            <div class="text-lg font-bold text-indigo-800">2. ขอวีซ่าทำงานจากสถานทูตไทยในต่างประเทศ (e-Visa)</div>
-            <div class="text-sm text-indigo-600">Non-B (Employment) visa at a Royal Thai Embassy abroad</div>
-            <div class="text-sm text-gray-500">在泰国驻外使领馆申请工作签证</div>
-        </a>
-
-        <a href="wp32-doclist.html" class="block bg-white rounded-xl shadow p-5 mb-4 border-l-8 border-orange-600 hover:shadow-lg transition">
-            <div class="text-lg font-bold text-orange-800">3. ขออนุญาตทำงานแทนคนต่างด้าว (บต.32 / WP.32)</div>
-            <div class="text-sm text-orange-600">Work permit application on behalf of a foreigner abroad (WP.32)</div>
-            <div class="text-sm text-gray-500">代境外外籍人员申请工作许可 (BT.32)</div>
-        </a>
-    </div>
+<div class="wrap">
+<div class="top"><span>NON-B VISA · DOCUMENT CHECKLISTS</span></div>
+<div class="hero"><span class="tag">NON-B VISA · THAILAND</span><h1>รายการเอกสารวีซ่า Non-B</h1><div class="sub"><span class="l2 zh">Non-B 签证材料清单</span><span class="l2 en">Non-B visa document checklists</span></div></div><div class="bar"><button type="button" data-set="zh">中文</button><button type="button" data-set="en">English</button><span class="sp"></span><button type="button" onclick="window.print()">🖨</button></div><div class="grp">ยื่นในประเทศไทย · 在泰国境内办理 · IN THAILAND</div><div class="cards"><a data-keep="nonb-doclist.html" href="nonb-doclist.html" style="border-left-color:#be185d"><div class="t" style="color:#be185d">1. ขอเปลี่ยนประเภทวีซ่าเป็น Non-B (90 วัน)</div><div class="s"><span class="l2 zh">在泰国境内转换 Non-B 商务签证（90天）</span><span class="l2 en">Change of visa to Non-B in Thailand (90 days)</span></div><span class="m"><span class="th ">21 รายการ · ตม.86 / ตม.87</span><span class="l2 zh">21 项 · TM.86 / TM.87</span><span class="l2 en">21 items · TM.86 / TM.87</span></span></a><a data-keep="nonb-extension.html" href="nonb-extension.html" style="border-left-color:#6d28d9"><div class="t" style="color:#6d28d9">2. ขออยู่ต่อ วีซ่า Non-B 1 ปี</div><div class="s"><span class="l2 zh">Non-B 商务签证延期1年</span><span class="l2 en">Non-B visa 1-year extension of stay</span></div><span class="m"><span class="th ">13 รายการ</span><span class="l2 zh">13 项</span><span class="l2 en">13 items</span></span></a><a data-keep="nonb-photo-guide.html" href="nonb-photo-guide.html" style="border-left-color:#047857"><div class="t" style="color:#047857">📷 คู่มือถ่ายภาพบริษัท</div><div class="s"><span class="l2 zh">公司照片拍摄指南</span><span class="l2 en">Company photo guide</span></div><span class="m"><span class="th ">ใช้กับข้อ 1 และ 2 · 7 หัวข้อ</span><span class="l2 zh">适用于第1、2项 · 7个要点</span><span class="l2 en">For 1 and 2 · 7 kinds of photo</span></span></a></div><div class="grp">ยื่นจากต่างประเทศ · 境外办理 · FROM ABROAD</div><div class="cards"><a data-keep="nonb-embassy.html" href="nonb-embassy.html" style="border-left-color:#4338ca"><div class="t" style="color:#4338ca">3. ขอวีซ่าทำงานจากสถานทูตไทยในต่างประเทศ (e-Visa)</div><div class="s"><span class="l2 zh">在泰国驻外使领馆申请工作签证</span><span class="l2 en">Non-B (Employment) visa at a Royal Thai Embassy abroad</span></div><span class="m"><span class="th ">e-Visa</span><span class="l2 zh">e-Visa</span><span class="l2 en">e-Visa</span></span></a><a data-keep="wp32-doclist.html" href="wp32-doclist.html" style="border-left-color:#c2410c"><div class="t" style="color:#c2410c">4. ขออนุญาตทำงานแทนคนต่างด้าว (บต.32 / WP.32)</div><div class="s"><span class="l2 zh">代境外外籍人员申请工作许可 (BT.32)</span><span class="l2 en">Work permit application on behalf of a foreigner abroad (WP.32)</span></div><span class="m"><span class="th ">บต.32</span><span class="l2 zh">BT.32</span><span class="l2 en">WP.32</span></span></a></div>
+</div>
+<script>
+(function(){
+  var b=document.body,key="nonb-l2",q=new URLSearchParams(location.search).get("lang"),l="zh";
+  try{l=localStorage.getItem(key)||l}catch(e){}
+  if(q==="en"||q==="zh"||q==="cn")l=q==="en"?"en":"zh";
+  function set(v){b.setAttribute("data-l2",v);document.querySelectorAll("[data-set]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-set")===v)});try{localStorage.setItem(key,v)}catch(e){}
+    document.querySelectorAll("a[data-keep]").forEach(function(a){a.href=a.getAttribute("data-keep")+(v==="en"?"?lang=en":"")})}
+  document.querySelectorAll("[data-set]").forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-set"))})});
+  set(l);
+  var boxes=[].slice.call(document.querySelectorAll(".row input")),pk="nonb-tick:"+location.pathname.split("/").pop(),saved={};
+  if(!boxes.length)return;
+  try{saved=JSON.parse(localStorage.getItem(pk)||"{}")}catch(e){}
+  var prog=document.getElementById("prog");
+  function paint(){var n=0;boxes.forEach(function(c){c.closest(".row").classList.toggle("done",c.checked);if(c.checked)n++});if(prog)prog.textContent="✓ "+n+" / "+boxes.length}
+  boxes.forEach(function(c){c.checked=!!saved[c.id];c.addEventListener("change",function(){saved[c.id]=c.checked;try{localStorage.setItem(pk,JSON.stringify(saved))}catch(e){}paint()})});
+  var r=document.getElementById("reset");if(r)r.addEventListener("click",function(){boxes.forEach(function(c){c.checked=false});saved={};try{localStorage.removeItem(pk)}catch(e){}paint()});
+  paint();
+})();
+</script>
 </body>
 </html>
